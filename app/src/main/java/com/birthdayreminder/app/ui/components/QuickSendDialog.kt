@@ -187,6 +187,17 @@ fun QuickSendDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                // Gemini AI Wish Assistant
+                GeminiWishAssistant(
+                    recipientName = person.name,
+                    turningAge = person.getTurningAge(),
+                    platformName = person.socialPlatform.displayName,
+                    currentMessage = editableMessage,
+                    onSelectWish = { editableMessage = it }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
                 // Message Editor
                 Text(
                     text = "Review and edit your message before sending:",

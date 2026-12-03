@@ -895,6 +895,28 @@ fun AddEditPersonDialog(
                                 }
                             }
 
+                            // Gemini AI Wish Assistant
+                            val parsedBirthYear = birthYearText.toIntOrNull()
+                            val calculatedAge = parsedBirthYear?.let {
+                                val nextCal = Calendar.getInstance().apply {
+                                    set(Calendar.MONTH, birthMonth - 1)
+                                    set(Calendar.DAY_OF_MONTH, birthDayText.toIntOrNull() ?: 1)
+                                    set(Calendar.HOUR_OF_DAY, getCalculated24Hour())
+                                    set(Calendar.MINUTE, getCalculatedMinute())
+                                }
+                                if (nextCal.before(Calendar.getInstance())) {
+                                    nextCal.add(Calendar.YEAR, 1)
+                                }
+                                (nextCal.get(Calendar.YEAR) - it).takeIf { age -> age >= 0 }
+                            }
+                            GeminiWishAssistant(
+                                recipientName = name,
+                                turningAge = calculatedAge,
+                                platformName = selectedPlatform.displayName,
+                                currentMessage = customMessage,
+                                onSelectWish = { customMessage = it }
+                            )
+
                             OutlinedTextField(
                                 value = customMessage,
                                 onValueChange = { customMessage = it },

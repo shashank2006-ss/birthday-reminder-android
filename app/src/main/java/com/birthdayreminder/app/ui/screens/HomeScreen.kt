@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CardGiftcard
 import androidx.compose.material.icons.filled.Clear
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.birthdayreminder.app.ui.components.AddEditPersonDialog
 import com.birthdayreminder.app.ui.components.BirthdayCalendarView
+import com.birthdayreminder.app.ui.components.GeminiSettingsDialog
 import com.birthdayreminder.app.ui.components.PersonCard
 import com.birthdayreminder.app.ui.components.QuickSendDialog
 import com.birthdayreminder.app.ui.viewmodel.BirthdayViewModel
@@ -37,6 +39,7 @@ fun HomeScreen(
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     var showAddDialog by remember { mutableStateOf(false) }
+    var showGeminiSettings by remember { mutableStateOf(false) }
 
     val editingPerson by viewModel.editingPerson.collectAsState()
     val quickSendPerson by viewModel.quickSendPerson.collectAsState()
@@ -46,6 +49,15 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = { showGeminiSettings = true }) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = "Gemini AI Settings",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                },
                 title = {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
@@ -272,6 +284,13 @@ fun HomeScreen(
                 viewModel.quickSendPerson.value = null
                 viewModel.sendWish(person, messageOverride)
             }
+        )
+    }
+
+    // Gemini AI Settings Dialog
+    if (showGeminiSettings) {
+        GeminiSettingsDialog(
+            onDismiss = { showGeminiSettings = false }
         )
     }
 }
